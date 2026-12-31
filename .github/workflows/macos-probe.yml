@@ -1,0 +1,27 @@
+name: macos-probe
+
+# Diagnostic only: which macOS runner pools can this account acquire right now?
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/macos-probe.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26, macos-15, macos-14, macos-13]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - name: hello
+        run: |
+          sw_vers
+          uname -m
+          ls /Applications | grep -i Xcode || true
